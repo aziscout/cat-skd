@@ -6,7 +6,8 @@ import {
   BookOpen, 
   Shield, 
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Trophy
 } from 'lucide-react';
 
 export default async function HomePage() {
@@ -27,6 +28,12 @@ export default async function HomePage() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Link
+              href="/leaderboard"
+              className="px-3.5 py-2 text-sm font-semibold rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5"
+            >
+              <Trophy className="w-4 h-4" /> Leaderboard
+            </Link>
             {session ? (
               <Link
                 href="/dashboard"
@@ -118,8 +125,8 @@ export default async function HomePage() {
         {/* Detail Pembagian Soal */}
         <div className="mt-16 bg-gradient-to-br from-slate-900 to-slate-900/40 border border-slate-800 rounded-3xl p-8 md:p-10">
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold">Komposisi Soal SKD Resmi</h2>
-            <p className="text-slate-400 text-sm mt-1">Total 110 Soal Berdasarkan Kisi-Kisi Terkini</p>
+            <h2 className="text-2xl md:text-3xl font-bold">Komposisi Soal SKD Resmi 2026</h2>
+            <p className="text-slate-400 text-sm mt-1">Total 110 Soal Sesuai KepmenPANRB No. 674 Tahun 2026 &amp; PermenPANRB No. 18 Tahun 2026</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -130,7 +137,7 @@ export default async function HomePage() {
               </div>
               <h4 className="font-semibold text-white text-base">Tes Wawasan Kebangsaan</h4>
               <p className="text-xs text-slate-400 mt-2">
-                Pancasila, UUD 1945, Bhinneka Tunggal Ika, NKRI, Nasionalisme & Integritas. Benar = 5, Salah = 0.
+                Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Indonesia. Benar = 5, Salah = 0.
               </p>
               <div className="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-300">
                 <span>Passing Grade:</span>
@@ -143,9 +150,9 @@ export default async function HomePage() {
                 <span className="font-bold text-teal-400">TIU</span>
                 <span className="text-xs px-2.5 py-1 rounded bg-teal-500/10 text-teal-300">35 Soal</span>
               </div>
-              <h4 className="font-semibold text-white text-base">Tes Inteligensi Umum</h4>
+              <h4 className="font-semibold text-white text-base">Tes Intelegensia Umum</h4>
               <p className="text-xs text-slate-400 mt-2">
-                Verbal (Sinonim/Antonim/Analogi), Numerik (Deret/Hitung Cepat), dan Logika Silogisme. Benar = 5, Salah = 0.
+                Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret Angka, Perbandingan Kuantitatif, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks). Benar = 5, Salah = 0.
               </p>
               <div className="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-300">
                 <span>Passing Grade:</span>
@@ -160,7 +167,7 @@ export default async function HomePage() {
               </div>
               <h4 className="font-semibold text-white text-base">Tes Karakteristik Pribadi</h4>
               <p className="text-xs text-slate-400 mt-2">
-                Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme & Antiradikalisme. Bobot nilai 1 s/d 5.
+                Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme. Bobot nilai 1 s/d 5 (tidak menjawab = 0).
               </p>
               <div className="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-300">
                 <span>Passing Grade:</span>

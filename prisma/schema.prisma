@@ -1,6 +1,7 @@
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 generator client {
@@ -31,9 +32,11 @@ model Question {
   packageId     String
   package       ExamPackage    @relation(fields: [packageId], references: [id], onDelete: Cascade)
   category      String         // TWK, TIU, TKP
+  subCategory   String?        // Sub-materi resmi KepmenPANRB No. 674 Tahun 2026
   number        Int
   text          String
-  options       String         // JSON string: array of { key: "A"|"B"|"C"|"D"|"E", text: string, score: number }
+  figureData    String?        // JSON spesifikasi SVG untuk soal TIU Figural (Serial, Analogi, Matriks)
+  options       String         // JSON string: array of { key: "A"|"B"|"C"|"D"|"E", text: string, score: number, figure?: FiguralCell }
   correctAnswer String?        // "A", "B", "C", "D", "E" (untuk TWK dan TIU)
   explanation   String?        // Pembahasan lengkap
   userAnswers   UserAnswer[]
@@ -63,6 +66,8 @@ model ExamAttempt {
   isPassed    Boolean      @default(false)
   status      String       @default("IN_PROGRESS") // "IN_PROGRESS" | "COMPLETED"
   answers     UserAnswer[]
+
+  @@index([packageId, status, isPassed, totalScore])
 }
 
 model UserAnswer {

@@ -14,17 +14,22 @@ import {
   Shield,
   Bookmark
 } from 'lucide-react';
+import { FiguralCellSvg, FiguralQuestionDisplay } from '@/components/FiguralRenderer';
+import type { FiguralCell, FiguralQuestionData } from '@/lib/questions/types';
 
 interface QuestionOption {
   key: string;
   text: string;
+  figure?: FiguralCell;
 }
 
 interface Question {
   id: string;
   number: number;
   category: 'TWK' | 'TIU' | 'TKP';
+  subCategory?: string | null;
   text: string;
+  figureData?: FiguralQuestionData | null;
   options: QuestionOption[];
 }
 
@@ -283,12 +288,17 @@ export default function ExamPage({ params }: { params: Promise<{ attemptId: stri
               </div>
 
               {/* Soal Text */}
-              <div className="text-base md:text-lg leading-relaxed text-slate-100 font-medium mb-8">
+              <div className="text-base md:text-lg leading-relaxed text-slate-100 font-medium mb-6 whitespace-pre-line">
                 {currentQ.text}
               </div>
 
+              {/* Diagram Figural (Khusus TIU Figural) */}
+              {currentQ.figureData && (
+                <FiguralQuestionDisplay data={currentQ.figureData} />
+              )}
+
               {/* Pilihan Jawaban */}
-              <div className="space-y-3">
+              <div className={currentQ.options.some((o) => o.figure) ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : 'space-y-3'}>
                 {currentQ.options.map((opt) => {
                   const isSelected = currentAnswerState?.selectedAnswer === opt.key;
                   return (
@@ -308,9 +318,18 @@ export default function ExamPage({ params }: { params: Promise<{ attemptId: stri
                       }`}>
                         {opt.key}
                       </div>
-                      <span className="text-sm md:text-base leading-relaxed pt-0.5">
-                        {opt.text}
-                      </span>
+                      {opt.figure ? (
+                        <div className="flex items-center gap-3 flex-1">
+                          <FiguralCellSvg cell={opt.figure} size={74} />
+                          <span className="text-xs md:text-sm leading-snug text-slate-300">
+                            {opt.text}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-sm md:text-base leading-relaxed pt-0.5">
+                          {opt.text}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

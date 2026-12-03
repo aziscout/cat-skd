@@ -5,7 +5,10 @@ import { createSession } from '@/lib/auth';
 
 export async function POST(request: Request) {
   try {
-    const { name, email, password } = await request.json();
+    const rawBody = await request.json();
+    const name = typeof rawBody.name === 'string' ? rawBody.name.trim() : '';
+    const email = typeof rawBody.email === 'string' ? rawBody.email.trim().toLowerCase() : '';
+    const password = typeof rawBody.password === 'string' ? rawBody.password : '';
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -22,7 +25,7 @@ export async function POST(request: Request) {
     }
 
     const existingUser = await prisma.user.findUnique({
-      where: { email: email.toLowerCase() },
+      where: { email },
     });
 
     if (existingUser) {
@@ -36,7 +39,7 @@ export async function POST(request: Request) {
     const user = await prisma.user.create({
       data: {
         name,
-        email: email.toLowerCase(),
+        email,
         passwordHash,
       },
     });

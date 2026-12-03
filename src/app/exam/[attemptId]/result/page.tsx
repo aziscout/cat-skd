@@ -14,21 +14,27 @@ import {
   Sparkles,
   ChevronLeft,
   ChevronRight,
-  Filter
+  Filter,
+  Trophy
 } from 'lucide-react';
 import { VisualExplanation } from '@/components/VisualExplanation';
+import { FiguralCellSvg, FiguralQuestionDisplay } from '@/components/FiguralRenderer';
+import type { FiguralCell, FiguralQuestionData } from '@/lib/questions/types';
 
 interface QuestionOption {
   key: string;
   text: string;
   score?: number;
+  figure?: FiguralCell;
 }
 
 interface Question {
   id: string;
   number: number;
   category: 'TWK' | 'TIU' | 'TKP';
+  subCategory?: string | null;
   text: string;
+  figureData?: FiguralQuestionData | null;
   options: QuestionOption[];
   correctAnswer?: string;
   explanation?: string;
@@ -205,6 +211,12 @@ export default function ExamResultPage({
               {retrying ? 'Mempersiapkan...' : 'Ulangi Tes Ini'}
             </button>
             <Link
+              href="/leaderboard"
+              className="px-6 py-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold rounded-xl flex items-center gap-2 border border-amber-500/40 transition"
+            >
+              <Trophy className="w-4 h-4" /> Lihat Peringkat Leaderboard
+            </Link>
+            <Link
               href="/dashboard"
               className="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl flex items-center gap-2 border border-slate-700 transition"
             >
@@ -258,7 +270,7 @@ export default function ExamResultPage({
             <div className="flex justify-between items-start mb-3">
               <div>
                 <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">Subtes 2 (35 Soal)</span>
-                <h3 className="text-lg font-bold text-white">TIU (Inteligensi Umum)</h3>
+                <h3 className="text-lg font-bold text-white">TIU (Intelegensia Umum)</h3>
               </div>
               <span className={`text-xs px-2.5 py-1 rounded-full font-semibold border ${
                 attempt.passedTIU
@@ -430,6 +442,11 @@ export default function ExamResultPage({
                     }`}>
                       {activeQuestion.category}
                     </span>
+                    {activeQuestion.subCategory && (
+                      <span className="px-2.5 py-0.5 rounded text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                        {activeQuestion.subCategory}
+                      </span>
+                    )}
                   </div>
 
                   <div className="text-xs font-semibold">
@@ -450,9 +467,14 @@ export default function ExamResultPage({
                 </div>
 
                 {/* Teks Soal */}
-                <div className="text-base md:text-lg leading-relaxed text-slate-100 font-medium">
+                <div className="text-base md:text-lg leading-relaxed text-slate-100 font-medium whitespace-pre-line">
                   {activeQuestion.text}
                 </div>
+
+                {/* Diagram Figural (Khusus TIU Figural) */}
+                {activeQuestion.figureData && (
+                  <FiguralQuestionDisplay data={activeQuestion.figureData} />
+                )}
 
                 {/* Pilihan Jawaban */}
                 <div className="space-y-2.5">
@@ -477,7 +499,14 @@ export default function ExamResultPage({
                           <span className="font-bold w-6 h-6 rounded-md bg-slate-800 flex items-center justify-center shrink-0 text-slate-200">
                             {opt.key}
                           </span>
-                          <span className="pt-0.5 leading-relaxed">{opt.text}</span>
+                          {opt.figure ? (
+                            <div className="flex items-center gap-3">
+                              <FiguralCellSvg cell={opt.figure} size={68} />
+                              <span className="leading-relaxed">{opt.text}</span>
+                            </div>
+                          ) : (
+                            <span className="pt-0.5 leading-relaxed">{opt.text}</span>
+                          )}
                         </div>
 
                         <div className="shrink-0 flex items-center gap-2 pt-0.5">
@@ -507,9 +536,10 @@ export default function ExamResultPage({
                 {/* Komponen Visual Explanation & Animasi / Diagram */}
                 <VisualExplanation
                   category={activeQuestion.category}
+                  subCategory={activeQuestion.subCategory}
                   questionNumber={activeQuestion.number}
                   correctAnswer={activeQuestion.correctAnswer}
-                  explanationText={activeQuestion.explanation || 'Pembahasan resmi sesuai kisi-kisi BKN.'}
+                  explanationText={activeQuestion.explanation || 'Pembahasan resmi sesuai kisi-kisi KepmenPANRB No. 674 Tahun 2026.'}
                 />
 
                 {/* Tombol Navigasi Sebelumnya / Selanjutnya */}

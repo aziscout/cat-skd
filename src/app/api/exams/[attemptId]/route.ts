@@ -37,14 +37,18 @@ export async function GET(
 
     const sanitizedQuestions = questions.map((q) => {
       const optionsParsed = JSON.parse(q.options);
+      const figureDataParsed = q.figureData ? JSON.parse(q.figureData) : null;
       return {
         id: q.id,
         number: q.number,
         category: q.category,
+        subCategory: q.subCategory,
         text: q.text,
+        figureData: figureDataParsed,
         options: optionsParsed.map((opt: any) => ({
           key: opt.key,
           text: opt.text,
+          ...(opt.figure ? { figure: opt.figure } : {}),
           ...(isCompleted ? { score: opt.score } : {}),
         })),
         ...(isCompleted
