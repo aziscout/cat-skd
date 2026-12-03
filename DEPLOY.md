@@ -7,12 +7,7 @@ Panduan langkah demi langkah untuk men-deploy aplikasi **CAT SKD CPNS 2026 + Lea
 ## Ringkasan Arsitektur
 - **Hosting Aplikasi**: Vercel (Hobby / Gratis)
 - **Database**: Supabase PostgreSQL (Free Tier)
-- **Otomatisasi Build**: Script `vercel-build` di `package.json` akan otomatis menjalankan:
-  1. Validasi format `.env` & URL Supabase (`scripts/validate-env.ts`)
-  2. `prisma generate`
-  3. `prisma db push` (membuat semua tabel & index di Supabase)
-  4. `tsx prisma/seed.ts` (mengisi 110 soal SKD 2026 & 4 akun demo: Ajiz, Ridwan, Diga, Nabil)
-  5. `next build`
+- **Otomatisasi Build**: File `vercel.json` (`npx prisma generate && npx next build`) memastikan Prisma Client selalu di-generate ulang di fase build Vercel (mencegah error cache `pris.ly/d/vercel-build`), sedangkan tabel + 110 soal + 4 akun lomba dipasang sekali lewat `prisma/supabase_init.sql` di Supabase SQL Editor (atau `npm run db:setup`).
 
 ---
 
