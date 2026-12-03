@@ -7,18 +7,27 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('--- SEEDING DATABASE CPNS SIMULASI ---');
 
-  // Buat default user demo
+  // Buat 4 akun demo siap pakai: Ajiz, Ridwan, Diga, Nabil (password: cpns2026)
   const passwordHash = await bcrypt.hash('cpns2026', 10);
-  const user = await prisma.user.upsert({
-    where: { email: 'peserta@cpns.id' },
-    update: {},
-    create: {
-      name: 'Peserta Sukses CPNS',
-      email: 'peserta@cpns.id',
-      passwordHash: passwordHash,
-    },
-  });
-  console.log('User demo created:', user.email, '(password: cpns2026)');
+  const demoAccounts = [
+    { name: 'Ajiz', email: 'ajiz@cpns.id' },
+    { name: 'Ridwan', email: 'ridwan@cpns.id' },
+    { name: 'Diga', email: 'diga@cpns.id' },
+    { name: 'Nabil', email: 'nabil@cpns.id' },
+  ];
+
+  for (const acc of demoAccounts) {
+    await prisma.user.upsert({
+      where: { email: acc.email },
+      update: { name: acc.name },
+      create: {
+        name: acc.name,
+        email: acc.email,
+        passwordHash,
+      },
+    });
+    console.log(`Akun demo siap: ${acc.name} -> ${acc.email} (password: cpns2026)`);
+  }
 
   // Buat atau perbarui Paket Soal Resmi CAT BKN TA 2026
   const packageDescription =
@@ -85,9 +94,10 @@ async function main() {
 
   console.log('--- SEEDING 110 SOAL SELESAI ---');
 
-  // Opsional: set SEED_DEMO_LEADERBOARD=false di Vercel jika ingin leaderboard murni tanpa akun demo
-  if (process.env.SEED_DEMO_LEADERBOARD === 'false') {
-    console.log('SEED_DEMO_LEADERBOARD=false -> skip seeding peserta demo leaderboard.');
+  // Default leaderboard bersih untuk 4 akun utama & pendaftar baru.
+  // Set SEED_DEMO_LEADERBOARD=true jika ingin menambahkan 10 peserta dummy tambahan.
+  if (process.env.SEED_DEMO_LEADERBOARD !== 'true') {
+    console.log('Leaderboard siap bersih untuk Ajiz, Ridwan, Diga, Nabil & peserta terdaftar.');
     console.log('--- SEEDING SELESAI DENGAN SUKSES! ---');
     return;
   }

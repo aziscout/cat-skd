@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "vercel-build": "prisma generate && prisma db push && tsx prisma/seed.ts && next build",
+    "vercel-build": "tsx scripts/validate-env.ts && prisma generate && prisma db push && tsx prisma/seed.ts && next build",
     "start": "next start",
     "lint": "eslint",
+    "env:check": "tsx scripts/validate-env.ts",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:setup": "prisma db push && tsx prisma/seed.ts",
+    "db:setup": "tsx scripts/validate-env.ts && prisma db push && tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

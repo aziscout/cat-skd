@@ -5,9 +5,16 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { LogIn, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 
+const DEMO_ACCOUNTS = [
+  { name: 'Ajiz', email: 'ajiz@cpns.id' },
+  { name: 'Ridwan', email: 'ridwan@cpns.id' },
+  { name: 'Diga', email: 'diga@cpns.id' },
+  { name: 'Nabil', email: 'nabil@cpns.id' },
+];
+
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('peserta@cpns.id');
+  const [email, setEmail] = useState('ajiz@cpns.id');
   const [password, setPassword] = useState('cpns2026');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -87,10 +94,35 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="bg-blue-950/60 p-3 rounded-lg border border-blue-800 text-xs text-blue-200 space-y-1">
-            <p className="font-semibold text-blue-300">💡 Info Akun Demo Siap Pakai:</p>
-            <p>Email: <span className="font-mono text-white">peserta@cpns.id</span></p>
-            <p>Password: <span className="font-mono text-white">cpns2026</span></p>
+          <div className="bg-blue-950/60 p-3.5 rounded-xl border border-blue-800/80 text-xs text-blue-200 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="font-semibold text-blue-300">💡 Pilih Akun Demo (Password: cpns2026):</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {DEMO_ACCOUNTS.map((acc) => {
+                const isActive = email.toLowerCase() === acc.email;
+                return (
+                  <button
+                    key={acc.email}
+                    type="button"
+                    onClick={() => {
+                      setEmail(acc.email);
+                      setPassword('cpns2026');
+                    }}
+                    className={`px-2.5 py-2 rounded-lg border text-left transition cursor-pointer ${
+                      isActive
+                        ? 'bg-blue-600/30 border-blue-400 text-white'
+                        : 'bg-slate-900/70 border-slate-700 text-slate-300 hover:border-blue-500/60'
+                    }`}
+                  >
+                    <span className="font-bold block text-xs">{acc.name}</span>
+                    <span className="font-mono text-[10px] text-slate-300 block truncate">
+                      {acc.email}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <button
